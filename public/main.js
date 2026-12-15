@@ -151,7 +151,7 @@ let drawn = '';
 function renderHand(p) {
   const box = $('myhand');
   box.hidden = !p?.cards.length || state.phase === 'lobby';
-  if (box.hidden) { drawn = ''; return; }
+  if (box.hidden) { drawn = ''; markRank(-1, ''); return; }
   const key = `${state.handNo}|${state.settings.deckStyle}|${p.cards.map((c) => c.r + c.s).join()}`;
   if (key !== drawn) {
     const fresh = drawn.split('|')[0] !== String(state.handNo);
@@ -168,6 +168,25 @@ function renderHand(p) {
   const both = peek[0] && peek[1];
   $('peekBtn').textContent = both ? '🙈 Hide' : '👁 Peek';
   $('handName').textContent = both ? p.handName : '';
+  markRank(both ? p.handRank : -1, both ? p.handName : '');
+}
+
+// ---------- hand rankings panel ----------
+const RANKS = [
+  [9, 'Royal Flush', 'AS KS QS JS 10S'], [8, 'Straight Flush', '10H 9H 8H 7H 6H'], [7, 'Four of a Kind', 'QH QS QD QC -5D'],
+  [6, 'Full House', 'AD AS AH 7C 7D'], [5, 'Flush', 'AD JD 8D 5D 7D'], [4, 'Straight', '10H 9S 8D 7C 6S'],
+  [3, 'Three of a Kind', 'QH QS QD -7C -6S'], [2, 'Two Pair', 'JH JC 9D 9C -2D'], [1, 'One Pair', 'QS QH -6H -9C -2D'],
+  [0, 'High Card', 'AH -QS -6S -5D -10C'],
+];
+const GLYPH = { S: '♠', H: '♥', D: '♦', C: '♣' };
+$('rankList').innerHTML = RANKS.map(([n, name, cards]) => `<li data-rank="${n}"><span class="rn">${name}</span><span class="rc">${cards.split(' ').map((c) => {
+  const dim = c[0] === '-'; if (dim) c = c.slice(1);
+  const s = c.slice(-1);
+  return `<i class="${s === 'H' || s === 'D' ? 'red' : ''}${dim ? ' dim' : ''}">${c.slice(0, -1)}${GLYPH[s]}</i>`;
+}).join('')}</span></li>`).join('');
+function markRank(rank, name) {
+  $('rankList').querySelectorAll('li').forEach((li) => li.classList.toggle('on', Number(li.dataset.rank) === rank));
+  $('rankNow').textContent = rank >= 0 ? `You have: ${name}` : 'Peek at both cards to see what you have';
 }
 
 // ---------- game rendering ----------
@@ -429,7 +448,8 @@ for (const [btn, t] of [['showBtn', 'show'], ['nextBtn', 'next'], ['rebuyBtn', '
 $('camBtn').onclick = () => scene.resetCamera();
 $('board').hidden = mobile || innerWidth < 1000;
 $('boardBtn').onclick = () => { $('board').hidden = !$('board').hidden; };
-$('helpBtn').onclick = () => { $('help').hidden = !$('help').hidden; };
+$('ranks').hidden = mobile || innerWidth < 1000 || innerHeight < 760;
+$('helpBtn').onclick = () => { $('ranks').hidden = !$('ranks').hidden; };
 $('soundBtn').onclick = () => { $('soundBtn').textContent = toggleMute() ? '🔇' : '🔊'; };
 $('soundBtn').textContent = isMuted() ? '🔇' : '🔊';
 $('leaveBtn').onclick = () => {

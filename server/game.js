@@ -1,6 +1,9 @@
 import { randomBytes } from 'node:crypto';
 import { makeDeck, evaluate, compare, buildPots } from './poker.js';
 
+// 0 high card ... 8 straight flush, 9 royal flush
+const rankOf = (s) => (s[0] === 8 && s[1] === 14 ? 9 : s[0]);
+
 export const MAX_SEATS = 8;
 const GRACE_MS = 60000;
 const OFFLINE_TURN_MS = 15000;
@@ -123,6 +126,7 @@ export function attachGame(wss, options = {}) {
           last: p.last, public: dealt && pub,
           cards: dealt ? p.cards.map((c) => (own || pub ? c : null)) : [],
           handName: dealt && (own || (pub && room.board.length >= 3)) && p.cards.length ? evaluate([...p.cards, ...room.board]).name : '',
+          handRank: own && dealt && p.cards.length ? rankOf(evaluate([...p.cards, ...room.board]).score) : -1,
         };
       }),
     };

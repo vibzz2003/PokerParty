@@ -57,7 +57,7 @@ label input, label select { display: block; width: 100%; margin-top: 4px; backgr
 #timerBar.low { background: var(--bad); }
 #timerTxt { position: absolute; inset: 0; text-align: center; line-height: 28px; font-weight: 700; text-shadow: 0 1px 2px #000; }
 
-#board { position: absolute; top: 62px; left: 10px; width: 250px; padding: 10px; font-size: 13px; }
+#board { width: 100%; box-sizing: border-box; padding: 10px; font-size: 13px; }
 #board h3 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 .brow { display: flex; justify-content: space-between; gap: 8px; padding: 5px 2px; border-top: 1px solid var(--line); }
 .brow:first-of-type { border-top: 0; } .brow .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .brow.me .n { color: var(--gold); font-weight: 700; }
@@ -151,9 +151,6 @@ label input, label select { display: block; width: 100%; margin-top: 4px; backgr
 #raiseOut { min-width: 70px; text-align: right; font-weight: 800; color: var(--gold); font-size: 20px; }
 #hostBox { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
 
-#board { position: absolute; top: 62px; left: 10px; width: 230px; }
-#help { position: absolute; top: 62px; right: 10px; width: 250px; z-index: 7; }
-#help h3 { margin: 0 0 4px; font-size: 14px; } #help ol { margin: 0; padding-left: 22px; }
 #popmenu { position: fixed; z-index: 9; display: flex; gap: 4px; padding: 6px; transform: translate(-50%, 0); }
 #popmenu button, #emoteList button { font-size: 24px; background: none; border: 0; border-radius: 8px; padding: 2px 5px; }
 #popmenu button:hover, #emoteList button:hover { background: rgba(255,255,255,.15); }
@@ -162,8 +159,7 @@ label input, label select { display: block; width: 100%; margin-top: 4px; backgr
 
 @media (max-width: 760px) {
   .menu-panel h1 { font-size: 28px; }
-  #board { top: 58px; width: min(250px, calc(100% - 20px)); }
-  #help { top: 58px; }
+  #leftcol { top: 58px; width: min(250px, calc(100% - 20px)); }
   #chat { left: 0; right: 0; bottom: 0; width: auto; height: 55%; border-radius: 18px 18px 0 0; padding-bottom: calc(8px + var(--safe-b)); }
   #chat.closed { transform: translateY(110%); }
   .fab { bottom: auto; top: calc(62px + env(safe-area-inset-top, 0px)); width: 46px; height: 46px; font-size: 20px; }
@@ -181,3 +177,17 @@ label input, label select { display: block; width: 100%; margin-top: 4px; backgr
 @media (min-width: 761px) { #chatBtn { display: none; } #chat.closed { transform: none; } #chat .icon { display: none; } #chat { width: 270px; height: 240px; } }
 @media (min-width: 761px) and (max-width: 1100px) { #chat { width: 210px; height: 180px; } #controls { padding-left: 230px; padding-right: 60px; } }
 @media (max-height: 720px) { .pcard { width: 70px; height: 98px; } #handInfo #peekBtn { padding: 3px 10px; } #controls { gap: 5px; } .btn.big { min-height: 44px; } #board { font-size: 12px; } #chat { height: 190px; } }
+
+/* hand rankings (left, under the scoreboard) */
+#leftcol { position: absolute; top: 62px; left: 10px; width: 250px; display: flex; flex-direction: column; gap: 8px; max-height: calc(100% - 70px); overflow: auto; }
+#ranks { width: 100%; box-sizing: border-box; padding: 10px; z-index: 7; font-size: 12px; }
+#ranks h3 { margin: 0 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+#ranks ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
+#ranks li { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 3px 6px; border-radius: 8px; border: 1px solid transparent; transition: background .2s, border-color .2s, transform .2s; }
+#ranks .rc { display: flex; gap: 2px; }
+#ranks .rc i { font-style: normal; font-weight: 800; font-size: 11px; line-height: 1; padding: 3px 2px; min-width: 20px; text-align: center; background: #f8f6ef; color: #15171c; border-radius: 3px; }
+#ranks .rc i.red { color: #c8202f; } #ranks .rc i.dim { opacity: .35; }
+#ranks li.on { background: rgba(255,200,60,.22); border-color: var(--gold); transform: scale(1.03); box-shadow: 0 0 14px rgba(255,200,60,.45); }
+#ranks li.on .rn { color: var(--gold); font-weight: 800; }
+#ranks .rank-now { font-weight: 700; color: var(--gold); margin-bottom: 6px; min-height: 16px; }
+#ranks p { margin: 6px 0 0; font-size: 11px; }

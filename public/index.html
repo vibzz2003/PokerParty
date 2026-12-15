@@ -49,15 +49,15 @@
     <button id="leaveBtn" class="icon" title="Leave">⏏</button>
   </header>
 
+  <div id="leftcol">
   <aside id="board" class="panel"></aside>
-  <aside id="help" class="panel" hidden>
-    <h3>Hands, best first</h3>
-    <ol>
-      <li>Royal flush</li><li>Straight flush</li><li>Four of a kind</li><li>Full house</li><li>Flush</li>
-      <li>Straight</li><li>Three of a kind</li><li>Two pair</li><li>Pair</li><li>High card</li>
-    </ol>
-    <p class="muted">Keys: <b>Space</b> peek / hide · <b>1</b> <b>2</b> one card · <b>F</b> fold · <b>C</b> check or call · <b>R</b> raise</p>
+  <aside id="ranks" class="panel">
+    <h3>Hand rankings</h3>
+    <div id="rankNow" class="rank-now"></div>
+    <ol id="rankList"></ol>
+    <p class="muted">Keys: <b>Space</b> peek · <b>1</b> <b>2</b> one card · <b>F</b> fold · <b>C</b> call · <b>R</b> raise</p>
   </aside>
+  </div>
 
   <div id="banner"></div>
 
