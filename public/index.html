@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0b0d14">
+<title>Poker Party</title>
+<link rel="stylesheet" href="/style.css">
+<script type="importmap">{ "imports": { "three": "/vendor/three.module.js", "three/addons/": "/vendor/addons/" } }</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="labels"></div>
+<div id="floaters"></div>
+
+<!-- MENU -->
+<section id="menu" class="screen">
+  <div class="panel menu-panel">
+    <h1>♠ Poker <span>Party</span></h1>
+    <p class="sub">Texas Hold'em with friends. Host a table or join with a room code. Play money only.</p>
+    <label>Your name<input id="nameIn" maxlength="14" placeholder="e.g. Sam" autocomplete="off"></label>
+    <div class="tabs">
+      <button id="tabCreate" class="tab on">Host a table</button>
+      <button id="tabJoin" class="tab">Join a table</button>
+    </div>
+    <div id="createBox">
+      <div id="createSettings"></div>
+      <button id="createBtn" class="btn primary big">Create table</button>
+    </div>
+    <div id="joinBox" hidden>
+      <label>Room code<input id="codeIn" maxlength="4" placeholder="ABCD" autocomplete="off" autocapitalize="characters"></label>
+      <button id="joinBtn" class="btn primary big">Join table</button>
+    </div>
+    <p id="menuErr" class="err"></p>
+  </div>
+</section>
+
+<!-- GAME HUD -->
+<div id="hud" hidden>
+  <header id="topbar">
+    <button id="codeBtn" class="pill" title="Copy invite link">Table <b id="codeTxt">----</b> <span class="copy">⧉</span></button>
+    <div id="roundTxt" class="pill dim"></div>
+    <div id="timerWrap" class="timer" hidden><div id="timerBar"></div><span id="timerTxt"></span></div>
+    <div class="spacer"></div>
+    <button id="boardBtn" class="icon" title="Scoreboard">🏆</button>
+    <button id="helpBtn" class="icon" title="Hand rankings">?</button>
+    <button id="soundBtn" class="icon" title="Sound">🔊</button>
+    <button id="camBtn" class="icon" title="Reset camera">⟲</button>
+    <button id="leaveBtn" class="icon" title="Leave">⏏</button>
+  </header>
+
+  <aside id="board" class="panel"></aside>
+  <aside id="help" class="panel" hidden>
+    <h3>Hands, best first</h3>
+    <ol>
+      <li>Royal flush</li><li>Straight flush</li><li>Four of a kind</li><li>Full house</li><li>Flush</li>
+      <li>Straight</li><li>Three of a kind</li><li>Two pair</li><li>Pair</li><li>High card</li>
+    </ol>
+    <p class="muted">Keys: <b>Space</b> peek / hide · <b>1</b> <b>2</b> one card · <b>F</b> fold · <b>C</b> check or call · <b>R</b> raise</p>
+  </aside>
+
+  <div id="banner"></div>
+
+  <section id="lobby" class="panel" hidden>
+    <h2>Waiting room</h2>
+    <p class="muted">Share this code with friends:</p>
+    <div class="bigcode" id="lobbyCode">----</div>
+    <button id="linkBtn" class="btn">Copy invite link</button>
+    <div id="lobbyPlayers"></div>
+    <div id="lobbySettings"></div>
+    <button id="startBtn" class="btn primary big" hidden>Deal the first hand</button>
+    <p id="lobbyHint" class="muted"></p>
+  </section>
+
+  <div id="popmenu" class="panel" hidden></div>
+
+  <footer id="controls">
+    <div id="myhand" hidden>
+      <div id="handCards">
+        <button class="pcard" data-i="0" aria-label="Peek at card 1"><span class="flip"><canvas class="back" width="240" height="336"></canvas><canvas class="face" width="240" height="336"></canvas></span></button>
+        <button class="pcard" data-i="1" aria-label="Peek at card 2"><span class="flip"><canvas class="back" width="240" height="336"></canvas><canvas class="face" width="240" height="336"></canvas></span></button>
+      </div>
+      <div id="handInfo"><button id="peekBtn" class="pill">👁 Peek</button><span id="handName"></span></div>
+    </div>
+    <div id="actBox" hidden>
+      <div id="raiseRow">
+        <div id="presets"></div>
+        <input id="raiseSlider" type="range">
+        <output id="raiseOut"></output>
+      </div>
+      <div class="row">
+        <button id="foldBtn" class="btn big fold">Fold <kbd>F</kbd></button>
+        <button id="callBtn" class="btn big call">Check <kbd>C</kbd></button>
+        <button id="raiseBtn" class="btn primary big">Raise <kbd>R</kbd></button>
+      </div>
+    </div>
+    <div id="hostBox" hidden>
+      <button id="showBtn" class="btn">Show my cards</button>
+      <button id="nextBtn" class="btn primary">Deal next hand</button>
+      <button id="rebuyBtn" class="btn primary">Buy back in</button>
+      <button id="refillBtn" class="btn">Refill broke</button>
+      <button id="lobbyBtn" class="btn">Back to lobby</button>
+    </div>
+    <p id="status" class="status"></p>
+  </footer>
+
+  <div id="emotes"><button id="emoteBtn" class="icon" title="React">😀</button><div id="emoteList" class="panel" hidden></div></div>
+  <button id="chatBtn" class="fab">💬<i id="chatBadge" hidden>0</i></button>
+  <section id="chat" class="panel closed">
+    <div class="chat-head"><b>Table chat</b><button id="chatClose" class="icon">✕</button></div>
+    <div id="chatLog"></div>
+    <form id="chatForm"><input id="chatIn" maxlength="200" placeholder="Say something…" autocomplete="off"><button class="btn primary">Send</button></form>
+  </section>
+</div>
+
+<div id="toast"></div>
+<script type="module" src="/main.js"></script>
+</body>
+</html>

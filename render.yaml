@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: poker-party
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci
+    startCommand: npm start
